@@ -1,7 +1,15 @@
 # YouTube Deslop
 
 Browser extension that hides AI-generated videos and Shorts on YouTube and tells you why each one was hidden.
-One code base, two builds: Chromium and Firefox (desktop and Android).
+One code base, two builds: Chromium and Firefox. The Firefox build is also set up for Android, but has not been tried on a phone yet.
+
+![The same search with and without the extension](screenshots/before-after.png)
+
+*Default settings, signed out. Ads were left out of both pictures; the extension does not block ads.*
+
+| Why each video was hidden | On an AI video you opened |
+|---|---|
+| <img src="screenshots/popup.png" width="300" alt="Popup listing recently hidden videos with a reason and an Allow button"> | <img src="screenshots/watch-page.png" width="480" alt="Bar under the player saying YouTube labels the video Made with AI, with Block channel and Always show channel buttons"> |
 
 ## How a video gets hidden
 
@@ -31,7 +39,7 @@ It cannot change the YouTube phone or TV apps.
 ## Install
 
 **Chromium**: open `chrome://extensions`, turn on Developer mode, choose "Load unpacked", pick `dist/chromium`.
-It stays installed. After a rebuild, press the reload arrow there and reload any open YouTube tabs.
+Leave Developer mode on, or Chromium turns the extension off. After a rebuild, press the reload arrow there and reload any open YouTube tabs.
 
 **Firefox, to try it**: open `about:debugging#/runtime/this-firefox`, choose "Load Temporary Add-on",
 pick `dist/firefox/manifest.json`. Firefox removes it when it closes.
@@ -69,3 +77,8 @@ and its buttons on YouTube ignore clicks made by scripts.
 ## Credits
 
 Channel lists: [AiSList](https://aisloplist.com), CC BY-NC 4.0 (no commercial use). Downloaded at run time, not included here.
+
+## Licence
+
+[MIT](LICENSE) for the code. The channel lists have their own licence (above), and the videos shown in the screenshots belong to their creators.
+Not affiliated with YouTube or Google.

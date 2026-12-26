@@ -14,7 +14,7 @@ html[data-yds-shorts="remove"] :is(
   ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
   grid-shelf-view-model:has(a[href^="/shorts/"]),
   ytd-guide-entry-renderer:has(a[title="Shorts"]),
-  ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+  ytd-mini-guide-entry-renderer:is([aria-label="Shorts"], :has(a:is([title="Shorts"], [aria-label="Shorts"], [href^="/shorts"]))),
   ytm-pivot-bar-item-renderer:has(.pivot-shorts)
 ) { display: none !important; }
 
