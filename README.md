@@ -50,6 +50,13 @@ Each new version needs a higher `version` in `src/manifest.json` and signing aga
 
 Rules, history and settings stay in the browser. The only requests are to GitHub (the list) and to YouTube.
 Label lookups are sent signed out, so they do not touch your account or watch history.
+YouTube still sees your IP address and which videos are checked.
+
+To avoid repeat lookups, the browser remembers videos that appeared in your feed (3 days, or 180 if AI) and the last 300 hidden.
+Settings, "Clear all saved videos" removes both.
+
+The extension asks for no site access beyond running on youtube.com, its own pages can connect only to GitHub,
+and its buttons on YouTube ignore clicks made by scripts.
 
 ## When something breaks
 

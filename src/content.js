@@ -122,6 +122,7 @@ const addButton = el => {
   for (const t of ['pointerdown', 'mousedown', 'mouseup', 'touchstart', 'touchend']) b.addEventListener(t, e => e.stopPropagation());
   b.addEventListener('click', e => {
     e.preventDefault(); e.stopPropagation();
+    if (!e.isTrusted) return; // a script on the page must not be able to change your rules
     const c = cards.get(el);
     if (c) blockVideo(c.v);
   });
@@ -175,7 +176,7 @@ const toast = (text, label, fn) => {
   document.querySelector('.yds-toast')?.remove();
   const t = document.createElement('div'); t.className = 'yds-toast'; t.setAttribute('role', 'status');
   const s = document.createElement('span'); s.textContent = text; t.append(s);
-  if (fn) { const b = document.createElement('button'); b.textContent = label; b.onclick = () => { t.remove(); fn(); }; t.append(b); }
+  if (fn) { const b = document.createElement('button'); b.textContent = label; b.onclick = e => { if (e.isTrusted) { t.remove(); fn(); } }; t.append(b); }
   document.body.append(t);
   setTimeout(() => t.remove(), 7000);
 };
@@ -193,11 +194,17 @@ const blockVideo = async v => {
 };
 
 // ---------- the video or Short that is open ----------
-let current = null, skipTimer;
+let current = null, skipTimer, redirect = {};
 const page = async () => {
   if (dead) return;
   const id = videoIdFrom(location.pathname + location.search), isShort = location.pathname.startsWith('/shorts');
-  if (S.on && S.shorts === 'remove' && isShort) return location.replace(id ? `/watch?v=${id}` : '/');
+  if (S.on && S.shorts === 'remove' && isShort) {
+    // Ask once: this runs on every page change, and each new request would cancel the one in progress.
+    // The timer tries again if the page is somehow still here.
+    const now = Date.now();
+    if (redirect.id !== id || now - redirect.at > 5000) { redirect = { id, at: now }; location.replace(id ? `/watch?v=${id}` : '/'); setTimeout(page, 5100); }
+    return;
+  }
   if (current?.id === id) return void bar();
   clearTimeout(skipTimer);
   document.querySelector('.yds-bar')?.remove();
@@ -228,7 +235,7 @@ const bar = () => {
   if (!host) return;
   const el = document.createElement('div'); el.className = 'yds-bar';
   const s = document.createElement('span'); s.textContent = `${d.text}.`; el.append(s);
-  const btn = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.onclick = f; el.append(b); };
+  const btn = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.onclick = e => { if (e.isTrusted) f(); }; el.append(b); };
   if (!d.ch && !d.handle) return void host.prepend(el);
   if (d.why !== 'mine') btn('Block channel', () => blockVideo({ id: current.id }));
   btn('Always show channel', async () => { await rule('allow', d); toast(`${d.name || 'Channel'} will always be shown`, 'Undo', () => rule('allow', d, true)); });
@@ -257,6 +264,7 @@ api.storage.local.get('settings').then(d => {
   applySettings(d.settings);
   new MutationObserver(soon).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
   document.addEventListener('yt-navigate-finish', soon);
+  page();
   soon();
 });
 })();

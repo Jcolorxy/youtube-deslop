@@ -16,6 +16,9 @@
 <h2>Always shown channels</h2>
 <form class="row" data-add="allow"><input type="text" placeholder="@channel" aria-label="Channel to always show"><button>Allow</button></form><ul id="allow"></ul>
 <h2>Recently hidden</h2><ul id="log"></ul><div class="btns"><button id="clear">Clear this list</button></div>
+<h2>Privacy</h2>
+<p class="dim">To avoid checking twice, this browser remembers videos that appeared in your feed: 3 days for normal ones, 180 for AI ones. Clearing also empties the list above. Your rules stay.</p>
+<div class="btns"><button id="clearVideos">Clear all saved videos</button><span id="clearedVideos" class="dim" role="status"></span></div>
 <h2>Back up and move</h2>
 <p class="dim">Use this to copy your rules to another browser or your phone. Importing adds to the rules already here.</p>
 <div class="btns"><button id="export">Export rules</button><button id="importBtn">Import rules</button><input type="file" id="import" accept=".json,application/json" hidden></div><p id="ioText" class="dim" role="status"></p>

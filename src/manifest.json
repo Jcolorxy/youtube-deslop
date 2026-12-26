@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "YouTube Deslop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Hides AI-generated videos and Shorts on YouTube, and shows why each one was hidden.",
   "permissions": ["storage", "unlimitedStorage", "alarms"],
-  "host_permissions": ["https://www.youtube.com/*", "https://m.youtube.com/*", "https://raw.githubusercontent.com/*"],
+  "content_security_policy": { "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://raw.githubusercontent.com" },
   "icons": { "48": "icon48.png", "128": "icon128.png" },
   "action": { "default_popup": "popup.html", "default_title": "YouTube Deslop" },
   "options_ui": { "page": "options.html", "open_in_tab": true },

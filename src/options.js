@@ -20,6 +20,10 @@
   $('#saveWords').onclick = async () => { await saveSettings({ keywords: $('#keywords').value.split('\n').map(s => s.trim()).filter(Boolean) }); $('#savedWords').textContent = 'Saved'; };
   $('#keywords').oninput = () => { $('#savedWords').textContent = ''; };
   $('#update').onclick = async e => { e.target.disabled = true; e.target.textContent = 'Updating…'; await send({ type: 'updateLists' }); e.target.disabled = false; e.target.textContent = 'Update list now'; };
+  $('#clearVideos').onclick = async () => {
+    const r = await send({ type: 'clearVideos' });
+    $('#clearedVideos').textContent = r?.ok ? `Cleared ${r.n.toLocaleString()} saved videos` : "That didn't work. Try again.";
+  };
   $('#clear').onclick = () => send({ type: 'clearLog' });
   for (const f of document.querySelectorAll('[data-add]')) f.onsubmit = async e => {
     e.preventDefault();

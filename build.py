@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Build dist/chromium, dist/firefox and a zip of each. Needs Pillow for the icons."""
-import json, shutil, zipfile
+"""Build dist/chromium, dist/firefox and a zip of each. Needs Pillow for the icons.
+
+Usage: build.py [output folder]. A test build elsewhere leaves an installed copy in dist alone.
+"""
+import json, shutil, sys, zipfile
 from pathlib import Path
 from PIL import Image, ImageDraw
 
 root = Path(__file__).resolve().parent
-src, dist = root / 'src', root / 'dist'
+src = root / 'src'
+dist = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else root / 'dist'
 
 
 def icon(size):

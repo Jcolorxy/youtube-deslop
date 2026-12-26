@@ -118,7 +118,14 @@ const handlers = {
   },
   async rule({ list, channel, remove }) { await setRule(list, channel, remove); return { ok: true }; },
   async updateLists() { await updateLists(); return (await store.get('listInfo')).listInfo; },
-  async clearLog() { log = []; await store.set({ log }); return { ok: true }; },
+  async clearVideos() {
+    clearTimeout(logTimer);
+    log = [];
+    const keys = Object.keys(await store.get(null)).filter(k => k.startsWith('v:'));
+    await store.remove([...keys, 'log']);
+    return { ok: true, n: keys.length };
+  },
+  async clearLog() { clearTimeout(logTimer); log = []; await store.set({ log }); return { ok: true }; },
   async badge({ n }, sender) {
     try {
       await api.action.setBadgeBackgroundColor({ color: '#555' });
