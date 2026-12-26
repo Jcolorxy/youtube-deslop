@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YouTube Deslop</title><link rel="stylesheet" href="ui.css">
+<body class="popup">
+<label class="row"><h1>YouTube Deslop</h1><input type="checkbox" data-set="on" aria-label="On"></label>
+<p id="here" class="dim"></p>
+<section id="now" hidden><p id="nowText"></p><div class="btns" id="nowBtns"></div></section>
+<section>
+<label class="row">Shorts <select data-set="shorts"><option value="remove">Remove all</option><option value="filter">Hide only AI</option><option value="show">Leave alone</option></select></label>
+<label class="row">Hide videos YouTube labels as AI <input type="checkbox" data-set="labels"></label>
+<label class="row">Hide channels on the AI blocklist <input type="checkbox" data-set="lists"></label>
+<div id="health"></div>
+</section>
+<section><h1>Recently hidden</h1><ul id="log"></ul></section>
+<button class="link" id="more">Rules and settings</button>
+<script src="core.js"></script><script src="ui.js"></script><script src="popup.js"></script></body></html>

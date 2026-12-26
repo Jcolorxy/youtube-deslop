@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YouTube Deslop settings</title><link rel="stylesheet" href="ui.css">
+<body class="options">
+<h1>YouTube Deslop</h1>
+<h2>What gets hidden</h2>
+<label class="row">Shorts <select data-set="shorts"><option value="remove">Remove all</option><option value="filter">Hide only AI</option><option value="show">Leave alone</option></select></label>
+<label class="row">Videos YouTube labels "Made with AI" <input type="checkbox" data-set="labels"></label>
+<label class="row">Channels on the AiSList blocklist <input type="checkbox" data-set="lists"></label>
+<label class="row">Channels on the AiSList warnlist (suspected, less certain) <input type="checkbox" data-set="warn"></label>
+<div id="health"></div><button id="update">Update list now</button>
+<h2>Title words</h2>
+<p class="dim">One per line. A video is hidden when its title contains any of these.</p>
+<textarea id="keywords" aria-label="Title words"></textarea>
+<div class="btns"><button id="saveWords">Save words</button><span id="savedWords" class="dim" role="status"></span></div>
+<h2>Blocked channels</h2>
+<form class="row" data-add="block"><input type="text" placeholder="@channel" aria-label="Channel to block"><button>Block</button></form><ul id="block"></ul>
+<h2>Always shown channels</h2>
+<form class="row" data-add="allow"><input type="text" placeholder="@channel" aria-label="Channel to always show"><button>Allow</button></form><ul id="allow"></ul>
+<h2>Recently hidden</h2><ul id="log"></ul><div class="btns"><button id="clear">Clear this list</button></div>
+<h2>Back up and move</h2>
+<p class="dim">Use this to copy your rules to another browser or your phone. Importing adds to the rules already here.</p>
+<div class="btns"><button id="export">Export rules</button><button id="importBtn">Import rules</button><input type="file" id="import" accept=".json,application/json" hidden></div><p id="ioText" class="dim" role="status"></p>
+<p class="dim">Channel lists by <a href="https://aisloplist.com">AiSList</a>, CC BY-NC 4.0.</p>
+<script src="core.js"></script><script src="ui.js"></script><script src="options.js"></script></body></html>
