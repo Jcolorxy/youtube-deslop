@@ -19,6 +19,10 @@ globalThis.YDS = (() => {
   };
   const isChannelId = s => /^UC[\w-]{22}$/.test(s || '');
 
+  // Only pages where YouTube picks the videos are filtered. Subscriptions, channel pages,
+  // playlists and history show what you chose, so nothing is hidden there, Shorts included.
+  const pageFiltered = path => !/^\/(@|(channel|c|user)\/|playlist|feed\/(subscriptions|channels|history|library|you|playlists)\b)/.test(path);
+
   // AiSList text format: one entry per line, "!" starts a comment.
   const parseList = text => {
     const ids = [], handles = [];
@@ -102,5 +106,5 @@ globalThis.YDS = (() => {
   // Labels can be added later, so "not AI" goes stale quickly and "AI" slowly.
   const cacheFresh = (e, now = Date.now()) => !!e && now - e.t < (e.a ? 180 : 3) * DAY;
 
-  return { DEFAULTS, DAY, normHandle, isChannelId, parseList, videoIdFrom, isAiLabel, parseLookup, ruleHit, keywordHit, decide, cacheFresh };
+  return { DEFAULTS, DAY, pageFiltered, normHandle, isChannelId, parseList, videoIdFrom, isAiLabel, parseLookup, ruleHit, keywordHit, decide, cacheFresh };
 })();

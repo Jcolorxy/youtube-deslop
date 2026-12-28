@@ -25,8 +25,12 @@ const send = m => api.runtime.sendMessage(m).catch(e => {
 });
 
 // ---------- which pages are filtered ----------
-// Channel pages, playlists and history are places you went on purpose, so they stay as they are.
-const filtered = () => S.on && !/^\/(@|channel\/|c\/|user\/|playlist|feed\/(history|library|you|playlists))/.test(location.pathname);
+const filtered = () => S.on && YDS.pageFiltered(location.pathname);
+// The stylesheet hides Shorts shelves by itself, so it needs to know which pages to leave alone.
+const markPage = () => {
+  const p = YDS.pageFiltered(location.pathname) ? 'feed' : 'open', d = document.documentElement.dataset;
+  if (d.ydsPage !== p) d.ydsPage = p;
+};
 
 // ---------- lookups ----------
 const FIELDS = 'engagementPanels.engagementPanelSectionListRenderer.content.structuredDescriptionContentRenderer.items.howThisWasMadeSectionViewModel(bodyHeader.content,bodyText.content),' +
@@ -133,6 +137,7 @@ const addButton = el => {
 const outer = el => !el.parentElement?.closest(CARDS); // cards nest; the outermost one leaves no gap when hidden
 const scan = async () => {
   if (dead) return;
+  markPage();
   const on = filtered(), batch = [];
   for (const el of document.querySelectorAll(CARDS)) {
     if (!outer(el)) continue;
@@ -246,6 +251,7 @@ const bar = () => {
 const applySettings = s => {
   S = { ...DEFAULTS, ...s };
   document.documentElement.dataset.ydsShorts = S.on ? S.shorts : 'show';
+  markPage();
 };
 let queued = false;
 const soon = () => { if (!queued) { queued = true; setTimeout(() => { queued = false; scan(); page(); }, 60); } };

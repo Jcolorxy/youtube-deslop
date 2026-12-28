@@ -25,8 +25,9 @@ Checked in this order; the first match wins.
 Shorts can be removed entirely (default), filtered like other videos, or left alone.
 With "Remove all", opening a Shorts link plays it in the normal player.
 
-Filtered: Home, Search, Subscriptions, the sidebar, end-of-video suggestions.
-Not filtered: channel pages, playlists and history.
+Filtered: Home, Search, the sidebar, end-of-video suggestions: anywhere YouTube picks the videos.
+Not filtered: Subscriptions, channel pages, playlists and history. Nothing is hidden there, Shorts included,
+though a Short you open still plays in the normal player.
 
 It cannot catch AI videos that nobody has listed and YouTube has not labelled.
 It cannot change the YouTube phone or TV apps.

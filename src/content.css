@@ -6,13 +6,16 @@ grid-shelf-view-model:has([data-yds="hide"]):not(:has(.yds-host:not([data-yds="h
 /* The Home grid gives the first card of each row its own margin; hidden cards would leave rows uneven. */
 ytd-rich-item-renderer[rendered-from-rich-grid][is-in-first-column] { margin-left: calc(var(--ytd-rich-grid-item-margin, 16px) / 2) !important; }
 
-/* Shorts removed entirely */
-html[data-yds-shorts="remove"] :is(
+/* Shorts removed entirely, except on pages you chose yourself (Subscriptions, channels, playlists, history) */
+html[data-yds-shorts="remove"]:not([data-yds-page="open"]) :is(
   ytd-rich-shelf-renderer[is-shorts], ytd-reel-shelf-renderer,
   ytm-reel-shelf-renderer,
   ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
   ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
-  grid-shelf-view-model:has(a[href^="/shorts/"]),
+  grid-shelf-view-model:has(a[href^="/shorts/"])
+) { display: none !important; }
+/* The Shorts button in the menus goes on every page */
+html[data-yds-shorts="remove"] :is(
   ytd-guide-entry-renderer:has(a[title="Shorts"]),
   ytd-mini-guide-entry-renderer:is([aria-label="Shorts"], :has(a:is([title="Shorts"], [aria-label="Shorts"], [href^="/shorts"]))),
   ytm-pivot-bar-item-renderer:has(.pivot-shorts)

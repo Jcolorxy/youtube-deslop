@@ -77,3 +77,10 @@ test('cache expiry', () => {
   assert.equal(Y.cacheFresh({ a: 1, t: now - 4 * Y.DAY }, now), true);
   assert.equal(Y.cacheFresh(undefined, now), false);
 });
+test('only pages where YouTube picks the videos are filtered', () => {
+  for (const p of ['/', '/results', '/watch', '/feed/trending', '/feed/explore', '/hashtag/cats', '/shorts/XM9YZuw6OBs', '/gaming'])
+    assert.equal(Y.pageFiltered(p), true, p);
+  for (const p of ['/feed/subscriptions', '/feed/subscriptions/shorts', '/feed/channels', '/feed/history', '/feed/library', '/feed/you',
+    '/feed/playlists', '/playlist', '/@foo', '/@foo/shorts', '/channel/UC1', '/c/foo', '/user/foo'])
+    assert.equal(Y.pageFiltered(p), false, p);
+});
