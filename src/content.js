@@ -135,12 +135,35 @@ const addButton = el => {
 };
 
 const outer = el => !el.parentElement?.closest(CARDS); // cards nest; the outermost one leaves no gap when hidden
+// A long feed holds hundreds of cards and the page changes many times a second,
+// so only cards that are new or have changed inside are read. Searching the whole page is
+// the slow part: that happens after a settings or page change, and every 2 seconds in case one was missed.
+const FULL_MS = 2000;
+let changed = new Set(), fullAt = 0, wasOn = null;
+const note = records => {
+  if (records.length > 400) { fullAt = 0; return; } // a new page: one full search is cheaper
+  const done = new Set();
+  for (const r of records) {
+    if (!done.has(r.target)) {
+      done.add(r.target);
+      for (let c = r.target.closest?.(CARDS); c; c = c.parentElement?.closest(CARDS)) changed.add(c);
+    }
+    for (const n of r.addedNodes) if (n.nodeType === 1) {
+      if (n.matches(CARDS)) changed.add(n);
+      if (n.firstElementChild) for (const c of n.querySelectorAll(CARDS)) changed.add(c);
+    }
+  }
+};
 const scan = async () => {
   if (dead) return;
   markPage();
   const on = filtered(), batch = [];
-  for (const el of document.querySelectorAll(CARDS)) {
-    if (!outer(el)) continue;
+  if (on !== wasOn) { wasOn = on; fullAt = 0; }
+  const full = Date.now() - fullAt > FULL_MS, list = full ? document.querySelectorAll(CARDS) : changed;
+  if (full) fullAt = Date.now();
+  changed = new Set();
+  for (const el of list) {
+    if (!el.isConnected || !outer(el)) continue;
     const v = on && describe(el);
     if (!v) { if (cards.has(el)) { cards.delete(el); mark(el, ''); el.querySelector(':scope > .yds-btn')?.remove(); } continue; }
     addButton(el);
@@ -167,7 +190,8 @@ const scan = async () => {
 };
 const recheck = () => {
   for (const el of document.querySelectorAll(CARDS)) cards.delete(el);
-  current = null;
+  fullAt = 0;
+  current = openId = null;
   scan(); page();
 };
 
@@ -199,7 +223,7 @@ const blockVideo = async v => {
 };
 
 // ---------- the video or Short that is open ----------
-let current = null, skipTimer, redirect = {};
+let current = null, openId = null, skipTimer, redirect = {};
 const page = async () => {
   if (dead) return;
   const id = videoIdFrom(location.pathname + location.search), isShort = location.pathname.startsWith('/shorts');
@@ -210,7 +234,8 @@ const page = async () => {
     if (redirect.id !== id || now - redirect.at > 5000) { redirect = { id, at: now }; location.replace(id ? `/watch?v=${id}` : '/'); setTimeout(page, 5100); }
     return;
   }
-  if (current?.id === id) return void bar();
+  if (openId === id) { if (id) bar(); return; }
+  openId = id;
   clearTimeout(skipTimer);
   document.querySelector('.yds-bar')?.remove();
   current = id ? { id, d: null } : null;
@@ -266,9 +291,10 @@ api.runtime.onMessage.addListener((m, _s, reply) => {
   reply({ hidden: hiddenCount(), current: current?.d ? { id: current.id, ...current.d } : null, video: !!current });
   return false;
 });
-api.storage.local.get('settings').then(d => {
+// If saved settings can't be read (a full disk, say), filter with the defaults rather than not at all.
+api.storage.local.get('settings').catch(() => ({})).then(d => {
   applySettings(d.settings);
-  new MutationObserver(soon).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+  new MutationObserver(rs => { note(rs); soon(); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
   document.addEventListener('yt-navigate-finish', soon);
   page();
   soon();

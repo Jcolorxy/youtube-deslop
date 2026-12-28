@@ -17,7 +17,7 @@ const load = () => ready ??= (async () => {
   R = { block: [], allow: [], ...d.rules };
   L = Object.fromEntries(Object.keys(FILES).map(k => [k, new Set((d.lists?.[k] || '').split('\n').filter(Boolean))]));
   log = d.log || [];
-})();
+})().catch(e => { ready = null; throw e; }); // try again next time; never carry on with empty rules, saving would wipe yours
 
 api.storage.onChanged.addListener((c, area) => {
   if (area !== 'local') return;
