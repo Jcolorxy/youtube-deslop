@@ -21,7 +21,8 @@ html[data-yds-shorts="remove"] :is(
   ytm-pivot-bar-item-renderer:has(.pivot-shorts)
 ) { display: none !important; }
 
-.yds-host { position: relative !important; }
+/* isolate: the button sits above its own thumbnail, but never above the playing video or the menus */
+.yds-host { position: relative !important; isolation: isolate !important; }
 .yds-btn {
   position: absolute; top: 8px; left: 8px; z-index: 60; opacity: 0; pointer-events: none;
   font: 500 12px/1 Roboto, Arial, sans-serif; color: #fff; background: rgba(0,0,0,.82);
